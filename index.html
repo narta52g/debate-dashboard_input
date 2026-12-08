@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>แดชบอร์ดสรุปประเด็นการอภิปรายไม่ไว้วางใจ (พรรคประชาชน)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Prompt', sans-serif; }
+    .tab-active { background-color: #1e293b; color: #ffffff; }
+    .tab-inactive { background-color: #f1f5f9; color: #475569; }
+    .tab-inactive:hover { background-color: #e2e8f0; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Header -->
+  <header class="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white shadow-lg border-b border-slate-700">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-500/20 text-orange-300 border border-orange-500/30 mb-3">
+            สรุปข้อมูลเชิงวิเคราะห์ • 3 ช่วงเวลาอภิปราย
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">แดชบอร์ดติดตามประเด็นการอภิปรายไม่ไว้วางใจ</h1>
+          <p class="text-slate-300 mt-1 text-sm sm:text-base">รวบรวมข้อกล่าวหา ตัวเลขงบประมาณ กราฟเปรียบเทียบ และลำดับเหตุการณ์สำคัญ</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button onclick="openModal()" class="inline-flex items-center px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-medium rounded-xl shadow transition">
+            + เพิ่มข้อมูลใหม่ในหน้าเว็บ
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-rose-500 hover:shadow-md transition">
+        <div class="flex items-center justify-between">
+          <p class="text-sm font-medium text-slate-500">1. ดิวตี้ฟรี & ค่าบริการผู้โดยสาร (PSC)</p>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">08.00–08.52 น.</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-rose-600 mt-2">~80,000 - 120,000 ลบ.</h2>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          รายได้ที่ ทอท. สูญเสียจากการแก้สัญญา 12 ครั้ง และเก็บ PSC เพิ่ม <strong>390 บ./คน</strong> (คาดเก็บเพิ่ม >60,000 ลบ. ใน 4 ปี)
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-amber-500 hover:shadow-md transition">
+        <div class="flex items-center justify-between">
+          <p class="text-sm font-medium text-slate-500">2. ที่ดินพิพาทเขากระโดง</p>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-700">08.53–09.49 น.</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-amber-600 mt-2">กว่า 5,000 ไร่</h2>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          พื้นที่พิพาท รฟท. รวมถึงบ้านเลขที่ 30/2 (~37 ไร่) และทางเข้าสนามช้างฯ (~8 ไร่) ถูกฟ้องขับไล่ 10 ต.ค. 68
+        </p>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 border-l-4 border-l-blue-600 hover:shadow-md transition">
+        <div class="flex items-center justify-between">
+          <p class="text-sm font-medium text-slate-500">3. งบประมาณโมโตจีพี (2570–2574)</p>
+          <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700">09.49–10.42 น.</span>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-bold text-blue-600 mt-2">เกือบ 4,000 ลบ. (85%)</h2>
+        <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+          ภาระงบประมาณรัฐพุ่งจาก <strong>27%</strong> ในสัญญาแรก เป็น <strong>85%</strong> ของงบรวม 4,700 ลบ. อนุมัติใน 58 วัน
+        </p>
+      </div>
+    </section>
+
+    <!-- Charts Section -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-base sm:text-lg font-semibold text-slate-800 mb-1">เปรียบเทียบภาระงบประมาณ MotoGP 3 สัญญา (ล้านบาท)</h3>
+        <p class="text-xs text-slate-500 mb-4">สัดส่วนงบสนับสนุนภาครัฐเทียบกับภาคเอกชน</p>
+        <div class="relative h-64">
+          <canvas id="motogpChart"></canvas>
+        </div>
+      </div>
+
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-base sm:text-lg font-semibold text-slate-800 mb-1">ค่าตอบแทนขั้นต่ำดิวตี้ฟรีรายสัญญา: เดิม vs ใหม่ (ลบ./ปี)</h3>
+        <p class="text-xs text-slate-500 mb-4">เปรียบเทียบค่าตอบแทนขั้นต่ำปีแรกหลังการแก้ไขสัญญา</p>
+        <div class="relative h-64">
+          <canvas id="dutyfreeChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-800">ไทม์ไลน์ลำดับเหตุการณ์สำคัญ</h3>
+          <p class="text-xs text-slate-500">เลือกหัวข้อเพื่อดูลำดับเวลาของข้อเท็จจริงและข้อกล่าวหา</p>
+        </div>
+        <div class="flex flex-wrap gap-2" id="timelineTabs">
+          <button onclick="switchTimeline('dutyfree')" id="tab-dutyfree" class="px-3.5 py-2 rounded-xl text-xs font-medium transition tab-active">1. ดิวตี้ฟรี & PSC</button>
+          <button onclick="switchTimeline('land')" id="tab-land" class="px-3.5 py-2 rounded-xl text-xs font-medium transition tab-inactive">2. ที่ดินเขากระโดง</button>
+          <button onclick="switchTimeline('motogp')" id="tab-motogp" class="px-3.5 py-2 rounded-xl text-xs font-medium transition tab-inactive">3. งบประมาณ MotoGP</button>
+        </div>
+      </div>
+      <div id="timelineContainer" class="relative border-l-2 border-slate-200 ml-3 space-y-6 py-2"></div>
+    </section>
+
+    <!-- Search & Database Section -->
+    <section class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div>
+          <h3 class="text-lg font-semibold text-slate-800">ฐานข้อมูลประเด็นการอภิปราย (ค้นหาและกรองข้อมูล)</h3>
+          <p class="text-xs text-slate-500">แสดงผล <span id="resultCount" class="font-semibold text-slate-800">0</span> รายการ</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative">
+            <input type="text" id="searchInput" placeholder="ค้นหาคำสำคัญ เช่น ป.ป.ช., 390, 30/2, ชิดชอบ..."
+              class="pl-4 pr-10 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-full sm:w-72">
+          </div>
+          <select id="categoryFilter" class="px-4 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">
+            <option value="all">ทุกประเด็น (ทั้งหมด)</option>
+            <option value="dutyfree">1. ดิวตี้ฟรี & ค่าบริการ PSC</option>
+            <option value="land">2. ที่ดินเขากระโดง</option>
+            <option value="motogp">3. งบประมาณ MotoGP</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div id="cardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 text-xs py-6 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+      <p>สรุปข้อมูลจากการอภิปรายไม่ไว้วางใจ (พรรคประชาชน) • จัดทำเพื่อการวิเคราะห์และสืบค้นข้อมูล</p>
+      <p>สามารถเพิ่มข้อมูลชั่วคราวผ่านปุ่ม "+ เพิ่มข้อมูลใหม่ในหน้าเว็บ" หรือแก้ไขไฟล์ index.html เพื่อบันทึกถาวร</p>
+    </div>
+  </footer>
+
+  <!-- Add Data Modal -->
+  <div id="addModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3">
+        <h3 class="text-lg font-bold text-slate-800">เพิ่มข้อมูลประเด็นใหม่</h3>
+        <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold">&times;</button>
+      </div>
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">หมวดหมู่</label>
+          <select id="newCategory" class="w-full border border-slate-300 rounded-xl px-3 py-2">
+            <option value="dutyfree">1. ดิวตี้ฟรี & ค่าบริการ PSC</option>
+            <option value="land">2. ที่ดินเขากระโดง</option>
+            <option value="motogp">3. งบประมาณ MotoGP</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">ผู้อภิปราย / แหล่งข้อมูล (เวลา)</label>
+          <input type="text" id="newSpeaker" placeholder="เช่น ศิริกัญญา ตันสกุล (08.00–08.52 น.)" class="w-full border border-slate-300 rounded-xl px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">หัวข้อประเด็น</label>
+          <input type="text" id="newTitle" placeholder="ระบุหัวข้อสำคัญ..." class="w-full border border-slate-300 rounded-xl px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">ผู้ถูกพาดพิง / หน่วยงานที่เกี่ยวข้อง</label>
+          <input type="text" id="newTargets" placeholder="เช่น นายอนุทิน ชาญวีรกูล, ทอท." class="w-full border border-slate-300 rounded-xl px-3 py-2">
+        </div>
+        <div>
+          <label class="block font-medium text-slate-700 mb-1">รายละเอียดและตัวเลขสำคัญ</label>
+          <textarea id="newDetails" rows="3" placeholder="ระบุรายละเอียด..." class="w-full border border-slate-300 rounded-xl px-3 py-2"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-3 border-t">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-sm text-slate-600 hover:bg-slate-100">ยกเลิก</button>
+        <button onclick="addNewItem()" class="px-4 py-2 rounded-xl text-sm bg-blue-600 hover:bg-blue-500 text-white font-medium">เพิ่มลงแดชบอร์ด</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. ฐานข้อมูลหลัก (สามารถแก้ไข/เพิ่มรายการใน Array นี้ได้เลย)
+    const debateData = [
+      {
+        category: "dutyfree",
+        badge: "ดิวตี้ฟรี & PSC",
+        badgeColor: "bg-rose-100 text-rose-700",
+        speaker: "ศิริกัญญา ตันสกุล (08.00–08.52 น.)",
+        title: "แก้สัญญาดิวตี้ฟรี 12 ครั้ง สูญรายได้กว่า 80,000 ล้านบาท",
+        targets: "อนุทิน ชาญวีรกูล, ปกรณ์ นิลประพันธ์, เอกนิติ นิติทัณฑ์ประภาศ, พิพัฒน์ รัชกิจประการ",
+        details: "ทอท. แก้สัญญาและช่วยเหลือกลุ่มคิงเพาเวอร์ 4 สัญญา (สุวรรณภูมิ, ภูเก็ต-เชียงใหม่-หาดใหญ่, พื้นที่เชิงพาณิชย์สุวรรณภูมิ, ดอนเมือง) นอก พ.ร.บ.ร่วมทุน ลดค่าตอบแทนขั้นต่ำปีแรกลงจาก 24,800 ลบ. เหลือ ~11,700 ลบ. (ลดลงกว่า 13,000 ลบ./ปี) และขยายสัญญา 4 ปี ถึงปี 2578 รวมยอดสูญเสียสะสม ~117,000–120,000 ลบ."
+      },
+      {
+        category: "dutyfree",
+        badge: "ดิวตี้ฟรี & PSC",
+        badgeColor: "bg-rose-100 text-rose-700",
+        speaker: "ศิริกัญญา ตันสกุล (08.00–08.52 น.)",
+        title: "ขึ้นค่าบริการผู้โดยสาร (PSC) 390 บาท ผลักภาระสู่ประชาชน",
+        targets: "พิพัฒน์ รัชกิจประการ (รมว.คมนาคม / ประธาน กบร.)",
+        details: "อนุมัติขึ้นค่า PSC ขาออกระหว่างประเทศจาก 730 บาท เป็น 1,120 บาท (+390 บาท/คน) มีผล 20 มิ.ย. สูงกว่าที่ กพท. เสนอ (930 บาท) และ ทอท. คำนวณ (1,073 บาท) คาดเก็บเงินเพิ่มจากผู้โดยสารกว่า 60,000 ลบ. ใน 4 ปี (ปีงบฯ 2570 เพิ่มขึ้น 13,572 ลบ. เทียบกับรายได้คิงเพาเวอร์ที่หายไป 12,400 ลบ.)"
+      },
+      {
+        category: "dutyfree",
+        badge: "ดิวตี้ฟรี & PSC",
+        badgeColor: "bg-rose-100 text-rose-700",
+        speaker: "ศิริกัญญา ตันสกุล (08.00–08.52 น.)",
+        title: "เพิกเฉยคำเตือน ป.ป.ช. และรายงานผลศึกษาที่ล่าช้า",
+        targets: "อนุทิน ชาญวีรกูล, ปกรณ์ นิลประพันธ์, เอกนิติ นิติทัณฑ์ประภาศ",
+        details: "ป.ป.ช. ส่งหนังสือเตือน พ.ย. 2568 แต่ ครม. ไม่สั่งชะลอ บ่าย 2 ธ.ค. 2568 บอร์ด ทอท. อนุมัติแก้สัญญาวาระลับทันที (10 วันก่อนยุบสภา) ขณะที่รายงานผลศึกษาของ ก.คลัง ล่าช้ากว่ากำหนด 30 วัน เป็นกว่า 6 เดือน และระบุในแบบเสนอ ครม. ว่า 'ไม่มีผลกระทบ'"
+      },
+      {
+        category: "dutyfree",
+        badge: "ดิวตี้ฟรี & PSC",
+        badgeColor: "bg-rose-100 text-rose-700",
+        speaker: "ศิริกัญญา ตันสกุล (08.00–08.52 น.)",
+        title: "ลดค่าตอบแทนต่ำกว่าผู้แพ้ประมูลอันดับ 2 และไม่แจ้งตลาดหลักทรัพย์ฯ",
+        targets: "คณะกรรมการ ทอท., นายปกรณ์ นิลประพันธ์, นายเอกนิติ นิติทัณฑ์ประภาศ",
+        details: "สัญญาใหม่ให้คิงเพาเวอร์จ่ายขั้นต่ำปีแรกสุวรรณภูมิ ~5,500 ลบ. ซึ่งต่ำกว่าผู้เสนอราคาอันดับ 2 (8,516 ลบ.) และอันดับ 3 (7,255 ลบ.) ในการประมูลปี 2562 อีกทั้งตลอดปี 2569 ทอท. ไม่เปิดเผยสาระสำคัญของการแก้สัญญาต่อตลาดหลักทรัพย์ฯ กระทบสิทธิผู้ถือหุ้นรายย่อย"
+      },
+      {
+        category: "land",
+        badge: "ที่ดินเขากระโดง",
+        badgeColor: "bg-amber-100 text-amber-700",
+        speaker: "เอกศักดิ์ หอมชื่น (08.53–09.49 น.)",
+        title: "ผลประโยชน์ทับซ้อน ทะเบียนบ้าน 30/2 บนที่ดินพิพาท รฟท.",
+        targets: "อนุทิน ชาญวีรกูล (นายกรัฐมนตรี และ รมว.มหาดไทย)",
+        details: "นายอนุทินมีชื่อในทะเบียนบ้านเลขที่ 30/2 หมู่ 4 ต.อีสาน อ.เมือง จ.บุรีรัมย์ (~37 ไร่) ซึ่งเป็นบ้านของนายเนวินและนางกรุณา ชิดชอบ รวมถึงเป็นที่ตั้งบริษัทในเครือ ตั้งอยู่บนที่ดินพิพาทเขากระโดงกว่า 5,000 ไร่ ซึ่ง รฟท. ฟ้องขับไล่และเพิกถอนโฉนดเมื่อ 10 ต.ค. 2568"
+      },
+      {
+        category: "land",
+        badge: "ที่ดินเขากระโดง",
+        badgeColor: "bg-amber-100 text-amber-700",
+        speaker: "เอกศักดิ์ หอมชื่น (08.53–09.49 น.)",
+        title: "การเปลี่ยนอธิบดีกรมที่ดินและการตีความคำพิพากษา",
+        targets: "อนุทิน ชาญวีรกูล (กำกับดูแลกรมที่ดิน)",
+        details: "ถูกกล่าวหาว่าชี้นำว่าคำพิพากษาผูกพันเฉพาะคู่ความ 35 ราย และกดดันข้าราชการจนมีการเปลี่ยนตัวอธิบดีกรมที่ดินหลายครั้ง (ชยาวุธ จันทร ลาออก, พรพจน์ เพ็ญพาส วินิจฉัยไม่เพิกถอนตาม ม.61, ขจรเกียรติ รักพานิชมณี ป่วยจนพ้นวาระ) ทำให้ไม่มีการเพิกถอนโฉนดเลขที่ 8564 และ 3466 ตามมติ ป.ป.ช. ปี 2554"
+      },
+      {
+        category: "land",
+        badge: "ที่ดินเขากระโดง",
+        badgeColor: "bg-amber-100 text-amber-700",
+        speaker: "เอกศักดิ์ หอมชื่น (08.53–09.49 น.)",
+        title: "สิ่งปลูกสร้างธุรกิจถูกกล่าวหาว่ารุกล้ำที่ รฟท. และลำรางสาธารณะ",
+        targets: "เครือข่ายธุรกิจในพื้นที่เขากระโดง (บ.บุรีรัมย์ ยูไนเต็ดฯ)",
+        details: "อ้างแผนที่ระวางชี้ว่า 1) สนามฟุตบอลช้างอารีน่า ทับที่ รฟท. และทางสาธารณะ 2) สนามบุรีรัมย์ศิลาชัย โกคาร์ท (โฉนด 8564) ทับที่ รฟท. และถมลำรางสาธารณะ 3) สนามช้าง อินเตอร์เนชั่นแนล เซอร์กิต (ทางเข้าตะวันออก ~8 ไร่) ทับที่ รฟท. และทิศใต้ทับลำรางสาธารณะ"
+      },
+      {
+        category: "motogp",
+        badge: "งบประมาณ MotoGP",
+        badgeColor: "bg-blue-100 text-blue-700",
+        speaker: "ชลณัฏฐ์ โกยกุล (09.49–10.42 น.)",
+        title: "อนุมัติงบเกือบ 4,000 ลบ. ใน 58 วัน รัฐแบกภาระพุ่ง 85%",
+        targets: "อนุทิน ชาญวีรกูล (นายกรัฐมนตรี)",
+        details: "ครม. อนุมัติต่อสัญญาโมโตจีพี ปี 2570–2574 วงเงินรวม 4,700 ลบ. (ค่าลิขสิทธิ์ 3,000 ลบ. + ค่าจัดงาน/ภาษี 1,700 ลบ.) โดยรัฐจ่ายเกือบ 4,000 ลบ. (85%) เอกชนจ่ายเพียง 700 ลบ. (15%) พุ่งขึ้นจากสัญญาแรกที่รัฐจ่ายเพียง 27% (300 ลบ.)"
+      },
+      {
+        category: "motogp",
+        badge: "งบประมาณ MotoGP",
+        badgeColor: "bg-blue-100 text-blue-700",
+        speaker: "ชลณัฏฐ์ โกยกุล (09.49–10.42 น.)",
+        title: "ทำแผนบริหารความเสี่ยงย้อนหลัง และวิกฤตการเงินกองทุนกีฬาฯ",
+        targets: "รัฐบาล / การกีฬาแห่งประเทศไทย (กกท.)",
+        details: "สั่งทำแผนเสี่ยง 2 หน้าวันที่ 1 พ.ย. 2568 หลังเจรจาจบ 31 ต.ค. และก่อนเข้า ครม. 4 พ.ย. เพียง 3 วัน ไม่ครอบคลุมความเสี่ยงคดีที่ดินเขากระโดง ขณะที่กองทุนพัฒนาการกีฬาฯ ปี 2568 ขาดดุล 1,290 ลบ. กกท. ค้างค่าลิขสิทธิ์ 159 ลบ. และรายได้สปอนเซอร์ลดลง 45% (จาก 195 เหลือ 107 ลบ.)"
+      },
+      {
+        category: "motogp",
+        badge: "งบประมาณ MotoGP",
+        badgeColor: "bg-blue-100 text-blue-700",
+        speaker: "ชลณัฏฐ์ โกยกุล (09.49–10.42 น.)",
+        title: "ใช้สัญญาเป็นเกราะคุ้มครองสนามแข่งบนที่ดินพิพาทเขากระโดง",
+        targets: "นายอนุทิน ชาญวีรกูล และผู้บริหารสนามช้างฯ",
+        details: "ตั้งข้อสังเกตว่าหากมีการเพิกถอนเอกสารสิทธิหรือสั่งรื้อถอนพื้นที่สนามช้างฯ จนจัดแข่งไม่ได้ รัฐอาจต้องแบกรับค่าปรับตามสัญญา อีกทั้งในปี 2569 กกท. ยังจ้าง บ.บุรีรัมย์ ยูไนเต็ดฯ จัดแข่งอีก 2 รายการ รวม 13 ล้านบาท ทั้งที่เอกชนเคยจัดเองมา 10 ปี"
+      }
+    ];
+
+    // 2. ข้อมูลไทม์ไลน์แยกตามหมวดหมู่
+    const timelineData = {
+      dutyfree: [
+        { date: "18 เม.ย. 2562", title: "นำดิวตี้ฟรีออกจาก พ.ร.บ.ร่วมทุน", desc: "คณะกรรมการ PPP มีมติให้กิจการดิวตี้ฟรีอยู่นอก พ.ร.บ.ร่วมทุน ทำให้บอร์ด ทอท. แก้สัญญาเองได้โดยไม่ต้องผ่าน ครม." },
+        { date: "1 ต.ค. 2568", title: "วันมีผลย้อนหลังลดค่าตอบแทน & ยื่นขอขึ้น PSC", desc: "ตรงกับวันที่ ทอท. ยื่นหนังสือลับขอขึ้นค่าบริการผู้โดยสาร (PSC) และเป็นวันเริ่มมีผลย้อนหลังของการลดค่าตอบแทนคิงเพาเวอร์" },
+        { date: "ต้น พ.ย. 2568", title: "ป.ป.ช. ส่งหนังสือเตือน ครม.", desc: "ป.ป.ช. เตือนตาม ม.32 ว่าการแก้สัญญานอก พ.ร.บ.ร่วมทุน เสี่ยงทำให้รัฐสูญเสียรายได้มหาศาล" },
+        { date: "2 ธ.ค. 2568", title: "ครม. ไม่สั่งชะลอ • บอร์ด ทอท. อนุมัติแก้สัญญา", desc: "ช่วงเช้า ครม. รับทราบคำเตือน ป.ป.ช. แต่ไม่สั่งชะลอ ช่วงบ่ายบอร์ด ทอท. อนุมัติแก้สัญญาวาระลับ (10 วันก่อนยุบสภา)" },
+        { date: "3 ธ.ค. 2568", title: "กบร. เห็นชอบขึ้นค่า PSC เป็น 1,120 บาท", desc: "วันถัดมา กบร. ที่นายพิพัฒน์เป็นประธาน เห็นชอบขึ้นค่า PSC ขาออกระหว่างประเทศเพิ่ม 390 บาท/คน" },
+        { date: "9 ก.พ. 2569", title: "ลงนามอนุมัติขึ้นค่า PSC หลังเลือกตั้ง 1 วัน", desc: "นายพิพัฒน์ลงนามอนุมัติในฐานะรัฐมนตรีรักษาการ หลังวันเลือกตั้ง 8 ก.พ. เพียง 1 วัน (มีผลบังคับใช้ 20 มิ.ย.)" },
+        { date: "31 มี.ค. 2569", title: "ลงนามแก้ไขสัญญากับคิงเพาเวอร์", desc: "ลงนามแก้ไขสัญญาอย่างเป็นทางการ ลดค่าตอบแทนขั้นต่ำและขยายสัญญาถึงปี 2578 โดยไม่แจ้งตลาดหลักทรัพย์ฯ" },
+        { date: "10 มิ.ย. 2569", title: "รายงานผลศึกษาเข้า ครม. ล่าช้ากว่า 6 เดือน", desc: "กระทรวงการคลังส่งรายงานล่าช้าจากกำหนด 30 วัน และระบุในแบบเสนอว่า 'ไม่มีผลกระทบ' ก่อน ครม. รับทราบปิดเรื่อง" }
+      ],
+      land: [
+        { date: "ปี 2554", title: "ป.ป.ช. มีมติให้เพิกถอนโฉนดทับที่ รฟท.", desc: "ป.ป.ช. วินิจฉัยว่าโฉนดเลขที่ 8564 (นางกรุณา) และ 3466 (นายชัย ชิดชอบ) ออกโดยมิชอบทับที่ดินของการรถไฟฯ" },
+        { date: "หลังเลือกตั้ง 2566", title: "ศาลปกครองกลางสั่งตั้งกรรมการสอบ ม.61", desc: "ศาลสั่งให้กรมที่ดินตั้งคณะกรรมการตาม ม.61 ร่วมกับ รฟท. ตรวจสอบแนวเขต แต่เกิดการเปลี่ยนอธิบดีกรมที่ดิน (ชยาวุธ จันทร ลาออก)" },
+        { date: "สมัยอธิบดีพรพจน์", title: "คณะกรรมการ ม.61 วินิจฉัยไม่เพิกถอนโฉนด", desc: "กรมที่ดินวินิจฉัยไม่เพิกถอนเอกสารสิทธิ โดยให้ รฟท. ไปฟ้องเพิกถอนเป็นรายแปลงเอง" },
+        { date: "มิ.ย. 2568", title: "ตั้งกรรมการ ม.61 ใหม่ให้เพิกถอน • เปลี่ยนอธิบดีอีก", desc: "หลังนายอนุทินพ้นตำแหน่ง รมว.มหาดไทย มีการตั้งกรรมการใหม่วินิจฉัยให้เพิกถอน แต่อธิบดีคนต่อมา (ขจรเกียรติ) ป่วยจนพ้นวาระโดยยังไม่เพิกถอน" },
+        { date: "10 ต.ค. 2568", title: "รฟท. ยื่นฟ้องขับไล่และเพิกถอนโฉนด", desc: "การรถไฟฯ ฟ้องขับไล่ เพิกถอนโฉนด และเรียกค่าเสียหายในพื้นที่เขากระโดง รวมถึงพื้นที่บ้านเลขที่ 30/2 ที่นายอนุทินมีชื่อในทะเบียนบ้าน" }
+      ],
+      motogp: [
+        { date: "21 มี.ค. 2560", title: "ครม. อนุมัติจัด MotoGP สัญญาแรก (2561–2563)", desc: "งบประมาณรวม 1,122 ล้านบาท รัฐสนับสนุนค่าลิขสิทธิ์ 300 ล้านบาท (27%) เอกชนรับภาระ 822 ล้านบาท (73%)" },
+        { date: "สัญญา 2 (2564–2569)", title: "ต่อสัญญารอบสอง งบรวม 3,248 ล้านบาท", desc: "รัฐสนับสนุน 900 ล้านบาท (28% หรือเฉลี่ยปีละ 150 ล้านบาท) เอกชนรับภาระ 2,348 ล้านบาท (72%)" },
+        { date: "27 - 31 ต.ค. 2568", title: "กกท. เจรจากับ Dorna Sports ได้ข้อสรุป", desc: "กระทรวงการท่องเที่ยวฯ เตรียมเสนอต่อสัญญา และ กกท. ปิดดีลเจรจาค่าลิขสิทธิ์รอบใหม่เรียบร้อย" },
+        { date: "1 พ.ย. 2568", title: "สั่งจัดทำแผนบริหารความเสี่ยงย้อนหลัง", desc: "เพิ่งสั่งทำแผนบริหารความเสี่ยงความยาว 2 หน้า ภายหลังจากเจรจาจบแล้ว และไม่รวมความเสี่ยงคดีที่ดินเขากระโดง" },
+        { date: "4 พ.ย. 2568", title: "ครม. อนุมัติงบเกือบ 4,000 ลบ. (ภายใน 58 วัน)", desc: "อนุมัติกรอบวงเงิน 4,700 ลบ. (ปี 2570–2574) โดยรัฐจ่ายเกือบ 4,000 ลบ. (85%) และเอกชนเหลือเพียง 700 ลบ. (15%)" }
+      ]
+    };
+
+    // Render Cards Function
+    function renderCards() {
+      const query = document.getElementById('searchInput').value.toLowerCase().trim();
+      const category = document.getElementById('categoryFilter').value;
+      const container = document.getElementById('cardsContainer');
+      const countEl = document.getElementById('resultCount');
+      container.innerHTML = '';
+
+      const filtered = debateData.filter(item => {
+        const matchCat = category === 'all' || item.category === category;
+        const matchText = !query ||
+          item.title.toLowerCase().includes(query) ||
+          item.details.toLowerCase().includes(query) ||
+          item.targets.toLowerCase().includes(query) ||
+          item.speaker.toLowerCase().includes(query) ||
+          item.badge.toLowerCase().includes(query);
+        return matchCat && matchText;
+      });
+
+      countEl.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-1 md:col-span-2 text-center py-12 bg-slate-50 rounded-xl border border-dashed border-slate-300">
+            <p class="text-slate-500 font-medium">ไม่พบข้อมูลที่ตรงกับคำค้นหา "${query}"</p>
+            <button onclick="resetFilter()" class="mt-2 text-xs text-blue-600 hover:underline">ล้างคำค้นหาทั้งหมด</button>
+          </div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = "p-5 rounded-xl border border-slate-200 hover:shadow-md transition bg-white flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold px-2.5 py-1 rounded-full ${item.badgeColor}">${item.badge}</span>
+              <span class="text-xs text-slate-400">${item.speaker}</span>
+            </div>
+            <h4 class="text-base font-bold text-slate-800 mb-2 leading-snug">${item.title}</h4>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">${item.details}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 text-xs text-slate-500">
+            <span class="font-semibold text-slate-700">ผู้ถูกพาดพิง/เกี่ยวข้อง:</span> ${item.targets}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function resetFilter() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = 'all';
+      renderCards();
+    }
+
+    // Render Timeline Function
+    function switchTimeline(key) {
+      ['dutyfree', 'land', 'motogp'].forEach(k => {
+        const btn = document.getElementById('tab-' + k);
+        btn.className = k === key
+          ? 'px-3.5 py-2 rounded-xl text-xs font-medium transition tab-active'
+          : 'px-3.5 py-2 rounded-xl text-xs font-medium transition tab-inactive';
+      });
+
+      const container = document.getElementById('timelineContainer');
+      const items = timelineData[key] || [];
+      const dotColors = { dutyfree: 'bg-rose-500', land: 'bg-amber-500', motogp: 'bg-blue-600' };
+
+      container.innerHTML = items.map(item => `
+        <div class="relative pl-6">
+          <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full ${dotColors[key]} ring-4 ring-white"></span>
+          <span class="inline-block text-xs font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-md mb-1">${item.date}</span>
+          <h4 class="text-sm font-bold text-slate-800">${item.title}</h4>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5 leading-relaxed">${item.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // Modal Controls
+    function openModal() {
+      document.getElementById('addModal').classList.remove('hidden');
+      document.getElementById('addModal').classList.add('flex');
+    }
+    function closeModal() {
+      document.getElementById('addModal').classList.add('hidden');
+      document.getElementById('addModal').classList.remove('flex');
+    }
+    function addNewItem() {
+      const cat = document.getElementById('newCategory').value;
+      const speaker = document.getElementById('newSpeaker').value.trim() || 'ข้อมูลเพิ่มเติม';
+      const title = document.getElementById('newTitle').value.trim();
+      const targets = document.getElementById('newTargets').value.trim() || '-';
+      const details = document.getElementById('newDetails').value.trim();
+
+      if (!title || !details) {
+        alert('กรุณากรอกหัวข้อประเด็นและรายละเอียดให้ครบถ้วนครับ');
+        return;
+      }
+
+      const meta = {
+        dutyfree: { badge: 'ดิวตี้ฟรี & PSC', color: 'bg-rose-100 text-rose-700' },
+        land: { badge: 'ที่ดินเขากระโดง', color: 'bg-amber-100 text-amber-700' },
+        motogp: { badge: 'งบประมาณ MotoGP', color: 'bg-blue-100 text-blue-700' }
+      };
+
+      debateData.unshift({
+        category: cat,
+        badge: meta[cat].badge,
+        badgeColor: meta[cat].color,
+        speaker: speaker,
+        title: title,
+        targets: targets,
+        details: details
+      });
+
+      document.getElementById('newSpeaker').value = '';
+      document.getElementById('newTitle').value = '';
+      document.getElementById('newTargets').value = '';
+      document.getElementById('newDetails').value = '';
+      closeModal();
+      renderCards();
+    }
+
+    // Event Listeners
+    document.getElementById('searchInput').addEventListener('input', renderCards);
+    document.getElementById('categoryFilter').addEventListener('change', renderCards);
+
+    // Initialize Views
+    renderCards();
+    switchTimeline('dutyfree');
+
+    // Initialize Charts
+    new Chart(document.getElementById('motogpChart'), {
+      type: 'bar',
+      data: {
+        labels: ['สัญญา 1 (2561–2563)', 'สัญญา 2 (2564–2569)', 'สัญญา 3 (2570–2574)'],
+        datasets: [
+          {
+            label: 'ภาครัฐรับภาระ (ล้านบาท)',
+            data: [300, 900, 4000],
+            backgroundColor: '#2563eb',
+            borderRadius: 6
+          },
+          {
+            label: 'ภาคเอกชน (ล้านบาท)',
+            data: [822, 2348, 700],
+            backgroundColor: '#cbd5e1',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { family: 'Prompt' } } }
+        },
+        scales: {
+          x: { stacked: true, ticks: { font: { family: 'Prompt' } } },
+          y: { stacked: true, ticks: { font: { family: 'Prompt' } } }
+        }
+      }
+    });
+
+    new Chart(document.getElementById('dutyfreeChart'), {
+      type: 'bar',
+      data: {
+        labels: ['รวมทั้ง 4 สัญญา', 'ดิวตี้ฟรีสุวรรณภูมิ', 'ภูเก็ต-เชียงใหม่-หาดใหญ่'],
+        datasets: [
+          {
+            label: 'สัญญาเดิม (ล้านบาท/ปี)',
+            data: [24800, 15419, 2331],
+            backgroundColor: '#64748b',
+            borderRadius: 6
+          },
+          {
+            label: 'สัญญาแก้ไขใหม่ปีแรก (ล้านบาท/ปี)',
+            data: [11700, 5500, 931],
+            backgroundColor: '#e11d48',
+            borderRadius: 6
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: 'bottom', labels: { font: { family: 'Prompt' } } }
+        },
+        scales: {
+          x: { ticks: { font: { family: 'Prompt' } } },
+          y: { ticks: { font: { family: 'Prompt' } } }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
